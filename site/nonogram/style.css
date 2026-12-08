@@ -1,0 +1,80 @@
+:root {
+    --bg: #F6ECD8; --ink: #3B2C1A; --grid: #D4BD94; --thick: #3B2C1A;
+    --cross: #A34F36; --btn: #FFF8E9; --btn-active: #E6D2AD; --timer: #526F91;
+    --ok: #257337; --cs: 30px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; align-items: center; padding: 12px;
+  }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; max-width: 560px; gap: 8px;
+  }
+  .btn {
+    font: inherit; border: 0; background: var(--btn); color: inherit;
+    border-radius: 8px; padding: 10px 14px; cursor: pointer;
+  }
+  .btn:hover:not(:disabled) { filter: brightness(0.96); }
+  .btn:disabled { opacity: 0.35; cursor: default; }
+  .btn.active { background: var(--btn-active); }
+  .icon { font-size: 1.2rem; line-height: 1; padding: 8px 12px; }
+  #time { font-size: 1.6rem; color: var(--timer); font-variant-numeric: tabular-nums; }
+  .diff { display: flex; gap: 8px; margin: 14px 0 6px; flex-wrap: wrap; justify-content: center; }
+  .diff .btn { min-width: 90px; }
+  .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+  #status { min-height: 1.5em; font-weight: 600; margin: 6px 0 0; text-align: center; }
+
+  #frame {
+    margin-top: 14px; padding: 22px 22px 12px; border: 1px solid #D4BD94;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  #game { display: grid; grid-template-columns: auto auto; user-select: none; touch-action: none; }
+  #colClues { display: grid; }
+  .cclue {
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+    width: var(--cs); padding-bottom: 6px; font-weight: 700;
+    font-size: calc(var(--cs) * 0.46); line-height: 1.15;
+  }
+  #rowClues { display: grid; }
+  .rclue {
+    display: flex; align-items: center; justify-content: flex-end; gap: 0.35em;
+    height: var(--cs); padding-right: 10px; font-weight: 700; white-space: nowrap;
+    font-size: calc(var(--cs) * 0.46);
+  }
+  #board {
+    display: grid; border: 4px solid var(--thick); background: #F6ECD8; cursor: pointer;
+  }
+  /* Thin grey grid lines; every fifth line is thick, as in the reference puzzles */
+  .cell {
+    width: var(--cs); height: var(--cs); position: relative;
+    border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid);
+  }
+  .cell.rb { border-right: 3px solid var(--thick); }
+  .cell.bb { border-bottom: 3px solid var(--thick); }
+  /* Filled cells are drawn as an inset square so neighbours stay separate */
+  .blk {
+    position: absolute; inset: 14%;
+    background: #3B2C1A; border-radius: 2px;
+    pointer-events: none;  /* clicks pass through to the cell underneath */
+  }
+  .cell.x::before, .cell.x::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 62%; height: max(3px, calc(var(--cs) * 0.14)); background: var(--cross); border-radius: 3px;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  .cell.x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+  #board.solved { border-color: var(--ok); }
+  #board.revealed { border-color: #7A6449; }
+
+  #meta { margin-top: 10px; font-size: 0.85rem; color: #7A6449; }
+  .bar-icons { display: flex; gap: 8px; }
+  .back { display: inline-block; margin-bottom: 6px; color: #526F91; text-decoration: none; font-size: 0.9rem; }
+
+  #hint { margin-top: 16px; font-size: 0.85rem; color: #7A6449; text-align: center; max-width: 36em; }
+
+#example{max-width:680px;margin:18px auto;padding:10px 12px;border:1px solid #D4BD94;border-radius:8px;background:#FFF8E9}
+#example summary{cursor:pointer;font-weight:600;color:#3B2C1A}
+#example pre{white-space:pre-wrap;overflow-wrap:anywhere;font: .9rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#3B2C1A;margin:10px 0 2px}

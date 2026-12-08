@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Nonogram</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../common/scores.css">
+</head>
+<body>
+  <a class="back" href="../">&larr; All games</a>
+
+
+  <div class="bar">
+    <button class="btn" id="reset">Restart</button>
+    <div id="time">00:00</div>
+    <div class="bar-icons">
+      <button class="btn icon" id="undo" title="Undo" aria-label="Undo">&#8630;</button>
+      <button class="btn icon" id="redo" title="Redo" aria-label="Redo">&#8631;</button>
+    </div>
+  </div>
+
+  <div class="diff" id="diff">
+    <button class="btn" data-size="5">Easy</button>
+    <button class="btn" data-size="10">Medium</button>
+    <button class="btn" data-size="15">Hard</button>
+  </div>
+
+  <div id="status"></div>
+
+  <div id="save" class="panel" hidden></div>
+
+  <div id="frame">
+    <div id="game">
+      <div></div>
+      <div id="colClues"></div>
+      <div id="rowClues"></div>
+      <div id="board"></div>
+    </div>
+    <div id="meta"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="newPuzzle">New Puzzle</button>
+    <button class="btn" id="reveal">Reveal</button>
+  </div>
+
+  <section id="scores" class="panel" hidden>
+    <h2>High scores</h2>
+    <ol id="score-list"></ol>
+  </section>
+
+  <div id="hint">
+    Click a cell once to fill it, click again to mark it with a red cross, and click a third time to clear it.
+    Click and drag to paint several cells at once. Right-click marks a cross directly.
+  </div>
+
+  <details id="example">
+    <summary>Example: a solved 5×5 picture</summary>
+    <pre>Column clues (left to right): 1 | 4 | 3 1 | 4 | 1
+Row clues (top to bottom):     1 | 3 | 5 | 1 1 | 3
+
+· · ■ · ·
+· ■ ■ ■ ·
+■ ■ ■ ■ ■
+· ■ · ■ ·
+· ■ ■ ■ ·
+
+This example is fixed. It is not the puzzle you are playing.</pre>
+  </details>
+<script src="../common/puzzle.js"></script>
+<script src="../common/scores.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

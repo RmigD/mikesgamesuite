@@ -1,0 +1,8 @@
+/* Name form and high-score list, shared by all games */
+.save-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.save-row input { font: inherit; padding: 8px 10px; border: 1px solid #D4BD94; border-radius: 8px; flex: 1; min-width: 10em; }
+.save-msg { color: #A34F36; font-size: 0.9rem; min-height: 1.2em; }
+#scores ol { padding-left: 1.5em; }
+#scores li { padding: 3px 0; }
+#scores a { color: #526F91; }
+[hidden] { display: none !important; }

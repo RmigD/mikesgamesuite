@@ -1,0 +1,24 @@
+:root { --bg: #F6ECD8; --ink: #3B2C1A; --muted: #7A6449; --line: #D4BD94; --accent: #526F91; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px 16px; background: var(--bg); color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  max-width: 760px; margin-left: auto; margin-right: auto;
+}
+h1 { font-size: 1.6rem; margin: 8px 0 18px; }
+.games { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.games a {
+  display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px;
+  color: inherit; text-decoration: none;
+}
+.games a:hover, .games a:focus-visible { border-color: var(--accent); }
+.name { display: block; font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
+.desc { display: block; color: var(--muted); font-size: 0.95rem; }
+
+.intro{color:var(--muted)}
+
+h1 { color: #257337; }
+
+h2 { font-size: 1.15rem; color: #257337; margin: 26px 0 6px; }
+.games li.planned { opacity: 0.6; }
+.games li.planned .name { color: #7A6449; }

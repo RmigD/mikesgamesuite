@@ -1,0 +1,40 @@
+*{box-sizing:border-box}body{margin:0;padding:16px;font-family:system-ui,sans-serif;color:#3B2C1A;background:#F6ECD8}main{max-width:760px;margin:auto}h1{font-size:1.55rem}.back{display:block;max-width:760px;margin:0 auto 12px;color:#526F91;text-decoration:none}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}.toolbar button,button,select{font:inherit;padding:8px 11px;border:1px solid #D4BD94;border-radius:7px;background:#FFF8E9;color:inherit}.toolbar #timer{font-size:1.25rem;font-variant-numeric:tabular-nums;color:#526F91;margin-left:auto}#instructions,#status{color:#7A6449;min-height:1.4em}#board{display:grid;gap:2px;width:max-content;max-width:100%;margin:16px auto;user-select:none}.cell{width:min(56px,calc((100vw - 48px) / var(--cols,9)));height:min(56px,calc((100vw - 48px) / var(--cols,9)));border:1px solid #B9A27A;background:#FFF8E9;display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:600;cursor:pointer;position:relative}.cell.selected{background:#E6D2AD}.cell.shaded{background:#3B2C1A;color:#FFF8E9}.cell.flag{background:#EED9A8}.cell.mine{background:#C9775A}.cell.on{background:#D9B45A}.cell.given{background:#EBDDBE}.cell.pencil{font-size:.65rem;line-height:1.1;white-space:normal}.cell.edge{width:min(42px,calc((100vw - 48px) / var(--cols,9)));height:min(42px,calc((100vw - 48px) / var(--cols,9)))}#scores{max-width:420px;margin:20px auto}#scores li{padding:3px}button:focus-visible,.cell:focus-visible{outline:3px solid #526F91;outline-offset:2px}@media(max-width:480px){body{padding:10px}.toolbar #timer{margin-left:0}}
+/* Sudoku: make each 3×3 box visually distinct. */
+#board.sudoku-board{gap:0;border:2px solid #3B2C1A;border-radius:3px;overflow:hidden}
+#board.sudoku-board .cell{border:1px solid #D4BD94;border-radius:0}
+#board.sudoku-board .cell.box-right{border-right:3px solid #3B2C1A}
+#board.sudoku-board .cell.box-bottom{border-bottom:3px solid #3B2C1A}
+#board.sudoku-board .cell.given{background:#EBDDBE;color:#3B2C1A}
+#board.sudoku-board .cell.selected{background:#E6D2AD}
+
+/* Keep Sudoku a true, responsive 9×9 square grid. */
+#board.sudoku-board{
+  width:min(100%, 504px);
+  aspect-ratio:1 / 1;
+  grid-template-columns:repeat(9,minmax(0,1fr)) !important;
+  grid-template-rows:repeat(9,minmax(0,1fr)) !important;
+}
+#board.sudoku-board .cell{
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  aspect-ratio:1 / 1;
+  padding:0;
+  font-size:clamp(.8rem, 3.2vw, 1.15rem);
+}
+
+/* Make covered and revealed Minesweeper squares unmistakably different. */
+.cell.covered{background:#D9C7A3;border-color:#B9A27A;box-shadow:inset 1px 1px 2px #FFF8E9,inset -1px -1px 2px #A38B63}
+.cell.revealed{background:#FFF8E9;border-color:#D4BD94;color:#7A6449}
+.cell.resolved{background:#E3E8CC;color:#257337}
+.cell.shaded.resolved{background:#257337;color:#FFF8E9}
+.cell.conflict{background:#F2D3C4!important;color:#8A3A26!important;outline:1px solid #A34F36;outline-offset:-2px}
+#example{max-width:560px;margin:18px auto;padding:10px 12px;border:1px solid #D4BD94;border-radius:8px;background:#FFF8E9}
+#example summary{cursor:pointer;font-weight:600;color:#3B2C1A}
+#example pre{white-space:pre-wrap;overflow-wrap:anywhere;font: .9rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#3B2C1A;margin:10px 0 2px}
+
+h1{color:#257337}
+.cell.lit{background:#F4EBD0}
+
+.cell.dragging{opacity:.55}
